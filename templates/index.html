@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Live Cam</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="panel">
+        <div class="header">
+            <h1>Webcam Monitor</h1>
+            <div class="header-actions">
+                <div class="badge">
+                    <span id="status-dot" class="dot idle"></span>
+                    <span id="status-text">In standby</span>
+                </div>
+                <a href="{{ url_for('logout') }}" class="btn-logout">Esci</a>
+            </div>
+        </div>
+
+        <div class="viewport">
+            <div id="placeholder-msg" class="placeholder">
+                <p id="feedback-text">Webcam in standby (risorsa libera sul PC remoto)</p>
+            </div>
+            <img id="stream" src="" alt="Stream Webcam" class="hidden">
+        </div>
+
+        <div class="toolbar">
+            <button id="btn-check" class="btn-primary">Controlla e Avvia Webcam</button>
+            <button id="btn-release" class="btn-danger hidden">Rilascia Webcam</button>
+            <button id="btn-snapshot" class="hidden">Salva Istantanea</button>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
